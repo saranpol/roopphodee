@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รูปพอดี · ปรับขนาดรูปถ่ายให้ตรงสเปกทางการ (สอบ ก.พ. 2569, สมัครงานราชการ)</title>
+<meta name="description" content="ตัดและย่อรูปถ่ายหน้าตรงให้ตรงตามขนาด พิกเซล และ KB ที่หน่วยงานกำหนด พร้อมลิงก์ประกาศต้นทางทุกตัวเลข รูปไม่ออกจากเครื่องคุณ ไม่แต่งหน้า ไม่เปลี่ยนพื้นหลัง">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="brand">รูปพอดี</p>
+    <h1>ปรับขนาดรูปถ่ายให้ตรงสเปกที่หน่วยงานกำหนด</h1>
+    <p class="lead">ตัดและย่อรูปให้ได้สัดส่วน พิกเซล และขนาดไฟล์ตามประกาศ ทุกตัวเลขมีลิงก์ไปที่ต้นทาง</p>
+    <ul class="promise">
+      <li>รูปอยู่ในเครื่องคุณ ไม่ถูกอัปโหลดไปที่ไหน</li>
+      <li>ไม่แต่งหน้า ไม่ลบหรือเปลี่ยนพื้นหลัง</li>
+      <li>ไม่ต้องสมัครสมาชิก ไม่มีลายน้ำ</li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1"><span class="n">1</span> ใช้รูปทำอะไร</h2>
+    <div id="specs" class="specs"></div>
+    <div class="rules">
+      <h3 id="rule-title"></h3>
+      <ul id="rule-list"></ul>
+      <p id="rule-note" class="rule-note" hidden></p>
+      <p class="src">ที่มา: <span id="rule-src"></span> <span id="rule-checked" class="checked"></span></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2"><span class="n">2</span> เลือกรูป</h2>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+      <b>แตะเพื่อเลือกรูป</b>
+      <span>หรือลากไฟล์มาวางตรงนี้ · JPG หรือ PNG</span>
+    </label>
+    <p id="load-error" class="error" hidden></p>
+  </section>
+
+  <section id="editor" aria-labelledby="s3" hidden>
+    <h2 id="s3"><span class="n">3</span> จัดตำแหน่ง</h2>
+    <div class="edit">
+      <div>
+        <div id="stage-wrap" class="stage-wrap">
+          <canvas id="stage" tabindex="0" aria-label="กรอบครอบรูป ลากเพื่อเลื่อน ใช้ปุ่มลูกศรเพื่อขยับ ปุ่มบวกลบเพื่อซูม"></canvas>
+        </div>
+        <div class="zoom">
+          <label for="zoom">ซูม</label>
+          <input id="zoom" type="range" min="0" max="100" value="0">
+          <button id="reset" type="button" class="ghost">เริ่มใหม่</button>
+        </div>
+        <p class="hint">ลากรูปเพื่อเลื่อน · เลื่อนล้อเมาส์หรือถ่างสองนิ้วเพื่อซูม</p>
+        <p id="guide-help" class="hint" hidden>ลากป้ายสีเขียวไปวางที่บนสุดของศีรษะ (รวมผม) และที่ปลายคาง แล้วดูผลตรวจด้านข้าง</p>
+      </div>
+      <div class="result">
+        <h3>ผลตรวจ</h3>
+        <ul id="report" class="report" aria-live="polite"></ul>
+        <button id="dl-file" type="button" class="btn">ดาวน์โหลดไฟล์รูป</button>
+        <button id="dl-sheet" type="button" class="btn alt">ดาวน์โหลดแผ่นพิมพ์ 4×6 นิ้ว</button>
+        <p class="hint">แผ่นพิมพ์: สั่งอัดที่ร้านหรือตู้พิมพ์ขนาด 4×6 นิ้ว (4R) แบบขนาดจริง แล้วตัดตามเส้น</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>เครื่องมือนี้ทำสองอย่างเท่านั้น คือครอบตัดและย่อขนาด หน่วยงานเป็นผู้ตัดสินว่ารูปผ่านหรือไม่ ตรวจประกาศฉบับล่าสุดจากลิงก์ต้นทางก่อนส่งทุกครั้ง</p>
+  </footer>
+</main>
+<script src="specs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
