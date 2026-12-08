@@ -16,7 +16,7 @@
   <header>
     <p class="brand">รูปพอดี</p>
     <h1>ปรับขนาดรูปถ่ายให้ตรงสเปกที่หน่วยงานกำหนด</h1>
-    <p class="lead">ตัดและย่อรูปให้ได้สัดส่วน พิกเซล และขนาดไฟล์ตามประกาศ ทุกตัวเลขมีลิงก์ไปที่ต้นทาง</p>
+    <p class="lead">ตัดและย่อรูปให้ได้สัดส่วน พิกเซล และขนาดไฟล์ตามประกาศ ตัวเลขจากประกาศจะแสดงที่มา ส่วนขนาดพิกเซลที่เราเลือกจะระบุว่าเป็นค่าช่วยส่งไฟล์</p>
     <ul class="promise">
       <li>รูปอยู่ในเครื่องคุณ ไม่ถูกอัปโหลดไปที่ไหน</li>
       <li>ไม่แต่งหน้า ไม่ลบหรือเปลี่ยนพื้นหลัง</li>
@@ -40,7 +40,7 @@
     <label id="drop" class="drop">
       <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
       <b>แตะเพื่อเลือกรูป</b>
-      <span>หรือลากไฟล์มาวางตรงนี้ · JPG หรือ PNG</span>
+      <span>หรือลากไฟล์มาวางตรงนี้ · JPG, PNG หรือ WebP</span>
     </label>
     <p id="load-error" class="error" hidden></p>
   </section>
@@ -55,7 +55,7 @@
         <div class="zoom">
           <label for="zoom">ซูม</label>
           <input id="zoom" type="range" min="0" max="100" value="0">
-          <button id="reset" type="button" class="ghost">เริ่มใหม่</button>
+          <button id="reset" type="button" class="ghost">เริ่มจัดกรอบใหม่</button>
         </div>
         <p class="hint">ลากรูปเพื่อเลื่อน · เลื่อนล้อเมาส์หรือถ่างสองนิ้วเพื่อซูม</p>
         <p id="guide-help" class="hint" hidden>ลากป้ายสีเขียวไปวางที่บนสุดของศีรษะ (รวมผม) และที่ปลายคาง แล้วดูผลตรวจด้านข้าง</p>

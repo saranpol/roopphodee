@@ -381,7 +381,7 @@
       spec.pxWhy || 'ตัดและย่อให้ตรงสัดส่วนที่กำหนดพอดี'));
     var up = c.sw < spec.px.w * 0.98;
     rows.push(up
-      ? row('warn', 'รูปต้นฉบับเล็กไป', 'ส่วนที่ครอบมีแค่ ' + Math.round(c.sw) + '×' + Math.round(c.sh) + ' พิกเซล ต้องขยายขึ้น ภาพจะไม่คม ลองซูมออกหรือใช้รูปที่ใหญ่กว่า')
+      ? row('bad', 'รูปต้นฉบับเล็กไป', 'ส่วนที่ครอบมีแค่ ' + Math.round(c.sw) + '×' + Math.round(c.sh) + ' พิกเซล ต้องขยายขึ้น ภาพอาจไม่คม ใช้รูปที่ใหญ่กว่าหรือซูมออกก่อนดาวน์โหลด')
       : row('ok', 'ความละเอียดต้นฉบับพอ', 'ส่วนที่ครอบ ' + Math.round(c.sw) + '×' + Math.round(c.sh) + ' พิกเซล ไม่ต้องขยายภาพ'));
     if (spec.head && lines.crown != null) {
       var hh = lines.chin - lines.crown;
@@ -410,7 +410,7 @@
       }
     }
     (spec.manual || []).forEach(function (m) { rows.push(row('you', m, 'ข้อนี้เครื่องมือตรวจให้ไม่ได้ ต้องดูด้วยตาเอง')); });
-    var icon = { ok: '✓', bad: '✕', warn: '!', wait: '…', you: '☐' };
+    var icon = { ok: '✓', bad: '✕', warn: '!', wait: '…', you: 'ดู' };
     box.innerHTML = '';
     rows.forEach(function (r) {
       var li = document.createElement('li'); li.className = 'r-' + r.state;
@@ -434,13 +434,23 @@
   });
   drop.addEventListener('drop', function (e) { loadFile(e.dataTransfer.files[0]); });
   $('reset').addEventListener('click', function () { if (bmp) { fit(); changed(); } });
-  window.addEventListener('resize', function () { if (spec) { choose(spec.id); } });
+  // Rebuild the canvas after a resize without discarding the user's crop.
+  window.addEventListener('resize', function () {
+    if (!spec || !bmp) return;
+    var old = { x: view.x, y: view.y, s: view.s, fw: frame.w, fh: frame.h };
+    choose(spec.id);
+    var oldCX = (old.x + old.fw / 2) / old.fw;
+    var oldCY = (old.y + old.fh / 2) / old.fh;
+    var ms = minScale();
+    view.s = Math.max(ms, old.s * (frame.w / old.fw));
+    view.x = oldCX * frame.w - bmp.width * view.s / 2;
+    view.y = oldCY * frame.h - bmp.height * view.s / 2;
+    clamp();
+    changed();
+  });
 
   renderPicker();
   var want = (location.hash || '').slice(1) || (document.body.getAttribute('data-spec') || '');
   choose(want || (SPECS[0] && SPECS[0].id));
 
-  // test hook (used by the local check only)
-  window.__photo = { load: loadFile, state: function () { return { spec: spec, view: view, frame: frame, lines: lines, last: lastBlob && lastBlob.size }; },
-    render: function () { return encodeSpec(); } };
 })();
